@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<title>Gertrude Stock — Gestion de stock &amp; comptabilité</title>
+<meta name="description" content="Gestion de stock et comptabilité pour la vente de casquettes Gertrude." />
+<meta name="theme-color" content="#14161A" />
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Gertrude Stock" />
+<link rel="icon" href="icons/icon-192.png" />
+
+<!-- Polices -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- Sidebar (desktop) -->
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <div class="brand-mark">G</div>
+      <div class="brand-text">
+        <span class="brand-text__name">GERTRUDE STOCK</span>
+        <span class="brand-text__sub">Gestion &amp; comptabilité</span>
+      </div>
+    </div>
+    <nav class="sidenav" id="sidebar-nav"></nav>
+    <div class="sidebar__footer">
+      <button class="btn btn--primary btn--block" id="sidebar-new-sale">+ Nouvelle vente</button>
+    </div>
+  </aside>
+
+  <!-- Colonne principale -->
+  <div class="main-col">
+    <header class="topbar">
+      <button class="topbar__menu-btn" id="mobile-brand" aria-hidden="true">
+        <div class="brand-mark brand-mark--sm">G</div>
+      </button>
+      <h1 class="topbar__title" id="page-title">Dashboard</h1>
+      <div class="topbar__search">
+        <span class="topbar__search-icon" aria-hidden="true"><i data-lucide="search"></i></span>
+        <input type="search" id="global-search" placeholder="Rechercher produits, ventes, commandes..." autocomplete="off" />
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="sync-indicator" id="sync-indicator" data-state="off" aria-label="État de la synchronisation" title="Synchronisation désactivée">
+        <i data-lucide="cloud"></i>
+      </button>
+    </header>
+
+    <main class="view" id="view" aria-live="polite"></main>
+  </div>
+
+</div>
+
+<!-- Navigation mobile -->
+<nav class="bottom-nav" id="bottom-nav"></nav>
+<div class="more-menu" id="more-menu"></div>
+
+<!-- Conteneurs dynamiques -->
+<div id="modal-root"></div>
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Librairies -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<!-- Application -->
+<script src="db.js"></script>
+<script src="sync.js"></script>
+<script src="app.js"></script>
+<script src="dashboard.js"></script>
+<script src="ventes.js"></script>
+<script src="stock.js"></script>
+<script src="achats.js"></script>
+<script src="depenses.js"></script>
+<script src="statistiques.js"></script>
+<script src="parametres.js"></script>
+
+<script>
+  document.getElementById('sidebar-new-sale').addEventListener('click', () => window.Ventes.openSaleForm());
+  document.getElementById('sync-indicator').addEventListener('click', () => { location.hash = '#parametres'; });
+
+  // Enregistrement du Service Worker (PWA) — chemin relatif, compatible GitHub Pages
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch((err) => console.warn('SW non enregistré :', err));
+    });
+  }
+</script>
+</body>
+</html>
